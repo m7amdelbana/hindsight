@@ -1,0 +1,31 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          sw_vers
+          swift --version
+
+      - name: Self-test on the sample transcripts
+        run: swift run -c release hindsight-check selftest samples
+
+      - name: Build Hindsight.app
+        run: scripts/build-app.sh
+
+      - name: Upload app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hindsight
+          path: build/Hindsight-*.zip
+          if-no-files-found: error

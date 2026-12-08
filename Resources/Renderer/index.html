@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!--
+    Only Hindsight's own bundled scripts and styles may load (served from hindsight://app).
+    Inline scripts, event-handler attributes, frames, plugins, forms and network
+    requests are all refused. Images may only be data: URLs, which the app hands
+    over when you ask to see an image stored in the transcript.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src hindsight://app; style-src hindsight://app; img-src hindsight://app data:; font-src hindsight://app; media-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <link rel="stylesheet" href="vendor/github-markdown.css">
+  <link rel="stylesheet" href="vendor/hljs-github.css" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="vendor/hljs-github-dark.css" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="hindsight.css">
+  <script src="vendor/marked.umd.js"></script>
+  <script src="vendor/purify.min.js"></script>
+  <script src="vendor/highlight.min.js"></script>
+  <script src="vendor/hljs-languages.min.js"></script>
+</head>
+<body>
+  <main id="page">
+    <div id="conversation"></div>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>

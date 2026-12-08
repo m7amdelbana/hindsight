@@ -1,0 +1,412 @@
+/* Hindsight's conversation styles, on top of github-markdown-css. Light and dark follow the app. */
+
+:root {
+  --hs-bg: #ffffff;
+  --hs-text: #1f2328;
+  --hs-muted: #59636e;
+  --hs-faint: #818b98;
+  --hs-border: #d1d9e0;
+  --hs-subtle: #f6f8fa;
+  --hs-hover: #eef1f4;
+  --hs-user: #0969da;
+  --hs-user-bg: #eef5ff;
+  --hs-user-border: #c8dcf9;
+  --hs-assistant: #8250df;
+  --hs-thinking: #8250df;
+  --hs-tool: #1a7f37;
+  --hs-error: #cf222e;
+  --hs-error-bg: #fff1f0;
+  --hs-flash: rgba(255, 200, 0, 0.28);
+  --hs-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --hs-bg: #15171c;
+    --hs-text: #e6e8eb;
+    --hs-muted: #9aa3ad;
+    --hs-faint: #6e7781;
+    --hs-border: #33383f;
+    --hs-subtle: #1c1f25;
+    --hs-hover: #22262d;
+    --hs-user: #58a6ff;
+    --hs-user-bg: #172235;
+    --hs-user-border: #22385a;
+    --hs-assistant: #b392f0;
+    --hs-thinking: #b392f0;
+    --hs-tool: #3fb950;
+    --hs-error: #ff7b72;
+    --hs-error-bg: #2a1618;
+    --hs-flash: rgba(255, 200, 0, 0.18);
+  }
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--hs-bg);
+  color: var(--hs-text);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+#page {
+  box-sizing: border-box;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 22px 36px 120px;
+}
+
+.markdown-body {
+  font-size: 14.5px;
+  background: transparent;
+  color: var(--hs-text);
+  word-wrap: break-word;
+}
+
+.markdown-body > :first-child { margin-top: 0 !important; }
+.markdown-body > :last-child { margin-bottom: 0 !important; }
+
+.hs-plain {
+  white-space: pre-wrap;
+}
+
+/* ---------------------------------------------------------------- turns */
+
+.hs-turn {
+  margin: 0 0 18px;
+}
+
+.hs-turn-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--hs-muted);
+}
+
+.hs-role {
+  font-weight: 650;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+
+.hs-role::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+
+.hs-turn-user .hs-role { color: var(--hs-user); }
+.hs-turn-user .hs-role::before { background: var(--hs-user); }
+.hs-turn-assistant .hs-role { color: var(--hs-assistant); }
+.hs-turn-assistant .hs-role::before { background: var(--hs-assistant); }
+
+.hs-model {
+  font-family: var(--hs-mono);
+  font-size: 11px;
+  padding: 0 6px;
+  border: 1px solid var(--hs-border);
+  border-radius: 10px;
+}
+
+.hs-time {
+  margin-left: auto;
+  color: var(--hs-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.hs-turn-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ------------------------------------------------------------- messages */
+
+.hs-msg {
+  position: relative;
+}
+
+.hs-msg-user {
+  padding: 10px 14px;
+  background: var(--hs-user-bg);
+  border: 1px solid var(--hs-user-border);
+  border-radius: 12px;
+}
+
+.hs-msg-assistant {
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid color-mix(in srgb, var(--hs-assistant) 35%, transparent);
+}
+
+.hs-copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 2px 9px;
+  font: 11.5px -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--hs-muted);
+  background: var(--hs-bg);
+  border: 1px solid var(--hs-border);
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease-in-out;
+}
+
+.hs-msg:hover > .hs-copy,
+.hs-copy:focus-visible {
+  opacity: 1;
+}
+
+.hs-command code {
+  display: inline-block;
+  padding: 4px 10px;
+  font: 12.5px var(--hs-mono);
+  color: var(--hs-user);
+  background: var(--hs-user-bg);
+  border: 1px solid var(--hs-user-border);
+  border-radius: 8px;
+}
+
+/* ----------------------------------------------------------------- folds */
+
+.hs-fold {
+  border-radius: 8px;
+}
+
+.hs-fold > summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 8px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 7px;
+  color: var(--hs-muted);
+  font-size: 12.5px;
+  user-select: none;
+}
+
+.hs-fold > summary::-webkit-details-marker { display: none; }
+
+.hs-fold > summary::before {
+  content: "";
+  flex: none;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent currentColor;
+  transform: translateY(-1px);
+  transition: transform 100ms ease-out;
+  opacity: 0.7;
+}
+
+.hs-fold[open] > summary::before {
+  transform: translateY(-1px) rotate(90deg);
+}
+
+.hs-fold > summary:hover {
+  background: var(--hs-hover);
+}
+
+.hs-fold-title {
+  flex: none;
+  font-weight: 600;
+  color: var(--hs-text);
+}
+
+.hs-fold-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.hs-mono {
+  font-family: var(--hs-mono);
+  font-size: 12px;
+}
+
+.hs-fold-body {
+  margin: 4px 0 8px 14px;
+  padding: 8px 0 4px 12px;
+  border-left: 2px solid var(--hs-border);
+}
+
+.hs-thinking .hs-fold-title { color: var(--hs-thinking); font-style: italic; }
+.hs-thinking .hs-fold-summary { font-style: italic; }
+.hs-thinking .hs-fold-body .markdown-body { color: var(--hs-muted); font-size: 13.5px; }
+
+.hs-tool .hs-fold-title { color: var(--hs-tool); }
+.hs-tool-agent .hs-fold-title { color: var(--hs-assistant); }
+.hs-tool-error .hs-fold-title { color: var(--hs-error); }
+
+.hs-badge {
+  flex: none;
+  padding: 0 6px;
+  font-size: 11px;
+  border-radius: 9px;
+  border: 1px solid var(--hs-border);
+  color: var(--hs-muted);
+}
+
+.hs-badge-error {
+  color: var(--hs-error);
+  border-color: color-mix(in srgb, var(--hs-error) 45%, transparent);
+  background: var(--hs-error-bg);
+}
+
+.hs-label {
+  margin: 8px 0 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--hs-faint);
+}
+
+.hs-label:first-child { margin-top: 0; }
+
+.hs-pre pre {
+  margin: 0;
+  max-height: 520px;
+  overflow: auto;
+  padding: 10px 12px;
+  font: 12px/1.45 var(--hs-mono);
+  background: var(--hs-subtle);
+  border: 1px solid var(--hs-border);
+  border-radius: 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.hs-pre pre code.hljs {
+  padding: 0;
+  background: transparent;
+}
+
+.hs-button {
+  margin-top: 6px;
+  padding: 3px 10px;
+  font: 12px -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--hs-text);
+  background: var(--hs-bg);
+  border: 1px solid var(--hs-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.hs-button:hover { background: var(--hs-hover); }
+.hs-button:disabled { opacity: 0.6; cursor: default; }
+
+.hs-empty {
+  color: var(--hs-faint);
+  font-size: 12.5px;
+  font-style: italic;
+}
+
+.hs-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.hs-image {
+  max-width: 100%;
+  max-height: 480px;
+  border: 1px solid var(--hs-border);
+  border-radius: 8px;
+}
+
+.hs-agent {
+  margin-bottom: 6px;
+}
+
+.hs-agent-body:not(:empty) {
+  margin-top: 8px;
+  padding: 12px 12px 2px;
+  background: color-mix(in srgb, var(--hs-subtle) 70%, transparent);
+  border: 1px dashed var(--hs-border);
+  border-radius: 10px;
+}
+
+.hs-side > summary .hs-fold-title { color: var(--hs-muted); }
+
+.hs-side-body {
+  margin: 4px 0 10px 14px;
+  padding-left: 12px;
+  border-left: 2px dashed var(--hs-border);
+}
+
+/* ------------------------------------------------------------ meta rows */
+
+.hs-row {
+  padding: 3px 8px;
+  font-size: 12.5px;
+  border-radius: 7px;
+}
+
+.hs-error-row {
+  color: var(--hs-error);
+  background: var(--hs-error-bg);
+}
+
+.hs-unsupported {
+  color: var(--hs-faint);
+  font-style: italic;
+}
+
+.hs-notice .hs-fold-title,
+.hs-summary .hs-fold-title {
+  color: var(--hs-muted);
+}
+
+.hs-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 18px;
+  font-size: 12px;
+  color: var(--hs-faint);
+}
+
+.hs-divider::before,
+.hs-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--hs-border);
+}
+
+.hs-remote-image {
+  display: inline-block;
+  padding: 1px 8px;
+  font-size: 12px;
+  color: var(--hs-muted);
+  background: var(--hs-subtle);
+  border: 1px dashed var(--hs-border);
+  border-radius: 6px;
+}
+
+.hs-flash {
+  animation: hs-flash 1.6s ease-out;
+}
+
+@keyframes hs-flash {
+  0%, 30% { background: var(--hs-flash); }
+  100% { background: transparent; }
+}
+
+::selection {
+  background: rgba(84, 142, 255, 0.3);
+}
